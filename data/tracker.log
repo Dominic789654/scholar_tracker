@@ -7447,3 +7447,263 @@
 2026-12-04 01:44:03,978 - ERROR - All retry attempts failed. Last error: Manual fetch failed: 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://scholar.google.com/citations%3Fhl%3Den%26user%3DVtK5lwUAAAAJ%26pagesize%3D100%26view_op%3Dlist_works%26sortby%3Dpubdate&hl=en&q=EgQoUNWnGOC1yNgGIi5VrYDVe9taRtQ9PVu7D5E3wXKp7ji9KcpeEVqBgu_rSd4WCd2xO9A1bjTpuh3MMgJyUloBQ2DW483ZwuXE83c
 2026-12-04 01:44:03,978 - WARNING - Aborting history update because fetching stats failed.
 2026-12-04 01:44:03,978 - WARNING - Aborting history update because fetching stats failed.
+2026-12-05 08:44:29,960 - INFO - ScholarTracker initialized for author_query='None', author_id='test_id'
+2026-12-05 08:44:29,960 - INFO - Free proxy support enabled
+2026-12-05 08:44:29,961 - INFO - ScholarTracker initialized for author_query='John Doe', author_id='None'
+2026-12-05 08:44:29,961 - INFO - Free proxy support enabled
+2026-12-05 08:44:29,962 - INFO - ScholarTracker initialized for author_query='John Doe', author_id='test_id'
+2026-12-05 08:44:29,962 - INFO - Free proxy support enabled
+2026-12-05 08:44:29,963 - INFO - ScholarTracker initialized for author_query='None', author_id='test_id'
+2026-12-05 08:44:29,963 - INFO - ScraperAPI is configured for proxy support
+2026-12-05 08:44:29,963 - INFO - Free proxy support enabled
+2026-12-05 08:44:29,964 - INFO - ScholarTracker initialized for author_query='None', author_id='test_id'
+2026-12-05 08:44:29,964 - INFO - ScraperAPI is configured for proxy support
+2026-12-05 08:44:29,964 - INFO - Free proxy support enabled
+2026-12-05 08:44:29,964 - INFO - ScholarTracker initialized for author_query='None', author_id='test_id'
+2026-12-05 08:44:29,964 - INFO - Free proxy support enabled
+2026-12-05 08:44:29,965 - INFO - ScholarTracker initialized for author_query='None', author_id='test_id'
+2026-12-05 08:44:29,965 - INFO - Free proxy support enabled
+2026-12-05 08:44:29,965 - INFO - Validating collected stats...
+2026-12-05 08:44:29,965 - INFO - Stats validation passed
+2026-12-05 08:44:29,965 - INFO - ScholarTracker initialized for author_query='None', author_id='test_id'
+2026-12-05 08:44:29,965 - INFO - Free proxy support enabled
+2026-12-05 08:44:29,966 - INFO - Validating collected stats...
+2026-12-05 08:44:29,966 - ERROR - Invalid total_citations: -10
+2026-12-05 08:44:29,966 - INFO - ScholarTracker initialized for author_query='None', author_id='test_id'
+2026-12-05 08:44:29,966 - INFO - Free proxy support enabled
+2026-12-05 08:44:29,966 - INFO - Validating collected stats...
+2026-12-05 08:44:29,967 - ERROR - Inconsistent stats: 500 citations but h_index=0
+2026-12-05 08:44:29,967 - INFO - ScholarTracker initialized for author_query='None', author_id='test_id'
+2026-12-05 08:44:29,967 - INFO - Free proxy support enabled
+2026-12-05 08:44:29,967 - INFO - Validating collected stats...
+2026-12-05 08:44:29,967 - ERROR - No papers found in stats
+2026-12-05 08:44:29,968 - INFO - ScholarTracker initialized for author_query='None', author_id='test_id'
+2026-12-05 08:44:29,968 - INFO - Free proxy support enabled
+2026-12-05 08:44:29,968 - INFO - Validating collected stats...
+2026-12-05 08:44:29,968 - ERROR - h_index dropped from 5 to 0 - likely parsing error
+2026-12-05 08:44:29,969 - INFO - ScholarTracker initialized for author_query='None', author_id='test_id'
+2026-12-05 08:44:29,969 - INFO - Free proxy support enabled
+2026-12-05 08:44:29,969 - INFO - Validating collected stats...
+2026-12-05 08:44:29,969 - INFO - Stats validation passed
+2026-12-05 08:44:29,970 - INFO - ScholarTracker initialized for author_query='None', author_id='test_id'
+2026-12-05 08:44:29,970 - INFO - Free proxy support enabled
+2026-12-05 08:44:29,970 - INFO - Calculating citation changes...
+2026-12-05 08:44:29,970 - INFO - Found 2 papers with new citations.
+2026-12-05 08:44:29,970 - INFO - ScholarTracker initialized for author_query='None', author_id='test_id'
+2026-12-05 08:44:29,970 - INFO - Free proxy support enabled
+2026-12-05 08:44:29,971 - INFO - Calculating citation changes...
+2026-12-05 08:44:29,971 - INFO - No new citations found for any papers.
+2026-12-05 08:44:29,971 - INFO - ScholarTracker initialized for author_query='None', author_id='test_id'
+2026-12-05 08:44:29,971 - INFO - Free proxy support enabled
+2026-12-05 08:44:29,972 - INFO - ScholarTracker initialized for author_query='None', author_id='test_id'
+2026-12-05 08:44:29,972 - INFO - Free proxy support enabled
+2026-12-05 08:44:29,972 - INFO - Calculating citation changes...
+2026-12-05 08:44:29,972 - INFO - Found 1 papers with new citations.
+2026-12-05 08:44:29,973 - INFO - ScholarTracker initialized for author_query='None', author_id='test_id'
+2026-12-05 08:44:29,973 - INFO - ScraperAPI is configured for proxy support
+2026-12-05 08:44:29,973 - INFO - Free proxy support enabled
+2026-12-05 08:44:29,973 - INFO - Searching for author by ID: 'test_id' (attempt 1/1)
+2026-12-05 08:44:29,973 - INFO - ScraperAPI key detected, using manual fetch path first
+2026-12-05 08:44:29,973 - INFO - Found author: Test Author
+2026-12-05 08:44:29,974 - INFO - Successfully collected stats for 1 papers.
+2026-12-05 08:44:29,974 - INFO - Validating collected stats...
+2026-12-05 08:44:29,974 - INFO - Stats validation passed
+2026-12-05 08:44:29,974 - INFO - ScholarTracker initialized for author_query='None', author_id='test_id'
+2026-12-05 08:44:29,974 - INFO - ScraperAPI is configured for proxy support
+2026-12-05 08:44:29,975 - INFO - Free proxy support enabled
+2026-12-05 08:44:29,975 - INFO - Searching for author by ID: 'test_id' (attempt 1/2)
+2026-12-05 08:44:29,975 - INFO - ScraperAPI key detected, using manual fetch path first
+2026-12-05 08:44:29,975 - ERROR - Data fetch error (attempt 1/2): manual fetch failed
+2026-12-05 08:44:29,975 - INFO - Retrying in 0 seconds...
+2026-12-05 08:44:29,975 - INFO - Searching for author by ID: 'test_id' (attempt 2/2)
+2026-12-05 08:44:29,975 - INFO - ScraperAPI key detected, using manual fetch path first
+2026-12-05 08:44:29,975 - ERROR - Data fetch error (attempt 2/2): manual fetch failed
+2026-12-05 08:44:29,975 - ERROR - All retry attempts failed. Last error: manual fetch failed
+2026-12-05 08:44:29,976 - INFO - ScholarTracker initialized for author_query='None', author_id='test_id'
+2026-12-05 08:44:29,976 - INFO - ScraperAPI is configured for proxy support
+2026-12-05 08:44:29,976 - INFO - Free proxy support enabled
+2026-12-05 08:44:29,977 - INFO - Manually fetching data from: https://scholar.google.com/citations?hl=en&user=test_id&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:44:29,977 - INFO - Attempting fetch via ScraperAPI...
+2026-12-05 08:44:29,977 - INFO - ScraperAPI fetch successful
+2026-12-05 08:44:29,978 - INFO - Successfully manually fetched data for Test Author: 100 citations, 1 papers
+2026-12-05 08:44:29,979 - INFO - ScholarTracker initialized for author_query='None', author_id='test_id'
+2026-12-05 08:44:29,979 - INFO - Free proxy support enabled
+2026-12-05 08:44:29,979 - INFO - Starting history update...
+2026-12-05 08:44:29,979 - INFO - No history file found. A new one will be created.
+2026-12-05 08:44:29,979 - INFO - Validating collected stats...
+2026-12-05 08:44:29,979 - INFO - Stats validation passed
+2026-12-05 08:44:29,979 - INFO - Appended new history entry for 2024-01-02.
+2026-12-05 08:44:29,979 - INFO - No previous stats to compare against.
+2026-12-05 08:44:29,979 - INFO - History update complete.
+2026-12-05 08:44:29,980 - INFO - ScholarTracker initialized for author_query='None', author_id='test_id'
+2026-12-05 08:44:29,980 - INFO - Free proxy support enabled
+2026-12-05 08:44:29,981 - INFO - Starting history update...
+2026-12-05 08:44:29,981 - INFO - Loaded 2 history entries from /tmp/pytest-of-runner/pytest-0/test_update_history_replaces_s0/citation_history.json
+2026-12-05 08:44:29,981 - INFO - Validating collected stats...
+2026-12-05 08:44:29,981 - INFO - Stats validation passed
+2026-12-05 08:44:29,981 - INFO - Refreshing existing entry for 2024-01-02.
+2026-12-05 08:44:29,981 - INFO - Calculating citation changes...
+2026-12-05 08:44:29,981 - INFO - Found 1 papers with new citations.
+2026-12-05 08:44:29,981 - INFO - Saved daily changes to /tmp/pytest-of-runner/pytest-0/test_update_history_replaces_s0/daily_changes.json
+2026-12-05 08:44:29,981 - INFO - History update complete.
+2026-12-05 08:44:29,982 - INFO - ScholarTracker initialized for author_query='None', author_id='test_id'
+2026-12-05 08:44:29,982 - INFO - Free proxy support enabled
+2026-12-05 08:44:29,983 - INFO - Starting history update...
+2026-12-05 08:44:29,983 - INFO - Loaded 1 history entries from /tmp/pytest-of-runner/pytest-0/test_update_history_records_ze0/citation_history.json
+2026-12-05 08:44:29,983 - INFO - Validating collected stats...
+2026-12-05 08:44:29,983 - INFO - Stats validation passed
+2026-12-05 08:44:29,983 - INFO - Appended new history entry for 2024-01-02.
+2026-12-05 08:44:29,983 - INFO - Calculating citation changes...
+2026-12-05 08:44:29,983 - INFO - No new citations found for any papers.
+2026-12-05 08:44:29,983 - INFO - Saved daily changes to /tmp/pytest-of-runner/pytest-0/test_update_history_records_ze0/daily_changes.json
+2026-12-05 08:44:29,983 - INFO - History update complete.
+2026-12-05 08:44:30,875 - INFO - ScholarTracker initialized for author_query='None', author_id='VtK5lwUAAAAJ'
+2026-12-05 08:44:30,875 - INFO - ScholarTracker initialized for author_query='None', author_id='VtK5lwUAAAAJ'
+2026-12-05 08:44:30,875 - INFO - ScraperAPI is configured for proxy support
+2026-12-05 08:44:30,875 - INFO - ScraperAPI is configured for proxy support
+2026-12-05 08:44:30,876 - INFO - Free proxy support enabled
+2026-12-05 08:44:30,876 - INFO - Free proxy support enabled
+2026-12-05 08:44:30,876 - INFO - Starting history update...
+2026-12-05 08:44:30,876 - INFO - Starting history update...
+2026-12-05 08:44:30,876 - INFO - Searching for author by ID: 'VtK5lwUAAAAJ' (attempt 1/5)
+2026-12-05 08:44:30,876 - INFO - Searching for author by ID: 'VtK5lwUAAAAJ' (attempt 1/5)
+2026-12-05 08:44:30,876 - INFO - ScraperAPI key detected, using manual fetch path first
+2026-12-05 08:44:30,876 - INFO - ScraperAPI key detected, using manual fetch path first
+2026-12-05 08:44:30,876 - INFO - Manually fetching data from: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:44:30,876 - INFO - Manually fetching data from: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:44:30,876 - INFO - Attempting fetch via ScraperAPI...
+2026-12-05 08:44:30,876 - INFO - Attempting fetch via ScraperAPI...
+2026-12-05 08:44:31,074 - WARNING - ScraperAPI failed: ScraperAPI returned status 401, trying direct request...
+2026-12-05 08:44:31,074 - WARNING - ScraperAPI failed: ScraperAPI returned status 401, trying direct request...
+2026-12-05 08:44:31,075 - INFO - Attempting fetch with automatic fallback (direct -> free proxy)...
+2026-12-05 08:44:31,075 - INFO - Attempting fetch with automatic fallback (direct -> free proxy)...
+2026-12-05 08:44:31,075 - INFO - Trying direct request first...
+2026-12-05 08:44:31,075 - INFO - Trying direct request first...
+2026-12-05 08:44:31,644 - WARNING - Direct request failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:44:31,644 - WARNING - Direct request failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:44:34,817 - INFO - Got free proxy: http://158.58.187.50:3128
+2026-12-05 08:44:34,817 - INFO - Got free proxy: http://158.58.187.50:3128
+2026-12-05 08:44:34,818 - INFO - Trying with free proxy: http://158.58.187.50:3128
+2026-12-05 08:44:34,818 - INFO - Trying with free proxy: http://158.58.187.50:3128
+2026-12-05 08:44:52,301 - WARNING - Free proxy also failed: 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://scholar.google.com/citations%3Fhl%3Den%26user%3DVtK5lwUAAAAJ%26pagesize%3D100%26view_op%3Dlist_works%26sortby%3Dpubdate&hl=en&q=EgSeOrsyGIGez9gGIi6qAX_5RfQTAQcUyy5TVc-O_qQjkvn1nGq0iGezDRPM57Ur86aT5J1fHoOv5_lnMgJyUloBQ2CSrLT6u5aviNsB
+2026-12-05 08:44:52,301 - WARNING - Free proxy also failed: 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://scholar.google.com/citations%3Fhl%3Den%26user%3DVtK5lwUAAAAJ%26pagesize%3D100%26view_op%3Dlist_works%26sortby%3Dpubdate&hl=en&q=EgSeOrsyGIGez9gGIi6qAX_5RfQTAQcUyy5TVc-O_qQjkvn1nGq0iGezDRPM57Ur86aT5J1fHoOv5_lnMgJyUloBQ2CSrLT6u5aviNsB
+2026-12-05 08:44:52,301 - ERROR - Manual fetch failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:44:52,301 - ERROR - Manual fetch failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:44:52,301 - ERROR - Data fetch error (attempt 1/5): Manual fetch failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:44:52,301 - ERROR - Data fetch error (attempt 1/5): Manual fetch failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:44:52,301 - INFO - Retrying in 10 seconds...
+2026-12-05 08:44:52,301 - INFO - Retrying in 10 seconds...
+2026-12-05 08:45:02,302 - INFO - Searching for author by ID: 'VtK5lwUAAAAJ' (attempt 2/5)
+2026-12-05 08:45:02,302 - INFO - Searching for author by ID: 'VtK5lwUAAAAJ' (attempt 2/5)
+2026-12-05 08:45:02,302 - INFO - ScraperAPI key detected, using manual fetch path first
+2026-12-05 08:45:02,302 - INFO - ScraperAPI key detected, using manual fetch path first
+2026-12-05 08:45:02,302 - INFO - Manually fetching data from: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:45:02,302 - INFO - Manually fetching data from: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:45:02,302 - INFO - Attempting fetch via ScraperAPI...
+2026-12-05 08:45:02,302 - INFO - Attempting fetch via ScraperAPI...
+2026-12-05 08:45:02,484 - WARNING - ScraperAPI failed: ScraperAPI returned status 401, trying direct request...
+2026-12-05 08:45:02,484 - WARNING - ScraperAPI failed: ScraperAPI returned status 401, trying direct request...
+2026-12-05 08:45:02,485 - INFO - Attempting fetch with automatic fallback (direct -> free proxy)...
+2026-12-05 08:45:02,485 - INFO - Attempting fetch with automatic fallback (direct -> free proxy)...
+2026-12-05 08:45:02,485 - INFO - Trying direct request first...
+2026-12-05 08:45:02,485 - INFO - Trying direct request first...
+2026-12-05 08:45:02,984 - WARNING - Direct request failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:45:02,984 - WARNING - Direct request failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:45:04,384 - INFO - Got free proxy: http://134.209.29.120:3128
+2026-12-05 08:45:04,384 - INFO - Got free proxy: http://134.209.29.120:3128
+2026-12-05 08:45:04,384 - INFO - Trying with free proxy: http://134.209.29.120:3128
+2026-12-05 08:45:04,384 - INFO - Trying with free proxy: http://134.209.29.120:3128
+2026-12-05 08:45:04,927 - WARNING - Free proxy also failed: HTTPSConnectionPool(host='scholar.google.com', port=443): Max retries exceeded with url: /citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1018)')))
+2026-12-05 08:45:04,927 - WARNING - Free proxy also failed: HTTPSConnectionPool(host='scholar.google.com', port=443): Max retries exceeded with url: /citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1018)')))
+2026-12-05 08:45:04,927 - ERROR - Manual fetch failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:45:04,927 - ERROR - Manual fetch failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:45:04,928 - ERROR - Data fetch error (attempt 2/5): Manual fetch failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:45:04,928 - ERROR - Data fetch error (attempt 2/5): Manual fetch failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:45:04,930 - INFO - Retrying in 20 seconds...
+2026-12-05 08:45:04,930 - INFO - Retrying in 20 seconds...
+2026-12-05 08:45:24,930 - INFO - Searching for author by ID: 'VtK5lwUAAAAJ' (attempt 3/5)
+2026-12-05 08:45:24,930 - INFO - Searching for author by ID: 'VtK5lwUAAAAJ' (attempt 3/5)
+2026-12-05 08:45:24,931 - INFO - ScraperAPI key detected, using manual fetch path first
+2026-12-05 08:45:24,931 - INFO - ScraperAPI key detected, using manual fetch path first
+2026-12-05 08:45:24,931 - INFO - Manually fetching data from: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:45:24,931 - INFO - Manually fetching data from: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:45:24,931 - INFO - Attempting fetch via ScraperAPI...
+2026-12-05 08:45:24,931 - INFO - Attempting fetch via ScraperAPI...
+2026-12-05 08:45:25,322 - WARNING - ScraperAPI failed: ScraperAPI returned status 401, trying direct request...
+2026-12-05 08:45:25,322 - WARNING - ScraperAPI failed: ScraperAPI returned status 401, trying direct request...
+2026-12-05 08:45:25,322 - INFO - Attempting fetch with automatic fallback (direct -> free proxy)...
+2026-12-05 08:45:25,322 - INFO - Attempting fetch with automatic fallback (direct -> free proxy)...
+2026-12-05 08:45:25,322 - INFO - Trying direct request first...
+2026-12-05 08:45:25,322 - INFO - Trying direct request first...
+2026-12-05 08:45:25,632 - WARNING - Direct request failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:45:25,632 - WARNING - Direct request failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:45:27,987 - INFO - Got free proxy: http://34.96.238.40:8080
+2026-12-05 08:45:27,987 - INFO - Got free proxy: http://34.96.238.40:8080
+2026-12-05 08:45:27,987 - INFO - Trying with free proxy: http://34.96.238.40:8080
+2026-12-05 08:45:27,987 - INFO - Trying with free proxy: http://34.96.238.40:8080
+2026-12-05 08:45:30,567 - WARNING - Free proxy also failed: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+2026-12-05 08:45:30,567 - WARNING - Free proxy also failed: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+2026-12-05 08:45:30,567 - ERROR - Manual fetch failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:45:30,567 - ERROR - Manual fetch failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:45:30,567 - ERROR - Data fetch error (attempt 3/5): Manual fetch failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:45:30,567 - ERROR - Data fetch error (attempt 3/5): Manual fetch failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:45:30,567 - INFO - Retrying in 40 seconds...
+2026-12-05 08:45:30,567 - INFO - Retrying in 40 seconds...
+2026-12-05 08:46:10,568 - INFO - Searching for author by ID: 'VtK5lwUAAAAJ' (attempt 4/5)
+2026-12-05 08:46:10,568 - INFO - Searching for author by ID: 'VtK5lwUAAAAJ' (attempt 4/5)
+2026-12-05 08:46:10,568 - INFO - ScraperAPI key detected, using manual fetch path first
+2026-12-05 08:46:10,568 - INFO - ScraperAPI key detected, using manual fetch path first
+2026-12-05 08:46:10,568 - INFO - Manually fetching data from: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:46:10,568 - INFO - Manually fetching data from: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:46:10,568 - INFO - Attempting fetch via ScraperAPI...
+2026-12-05 08:46:10,568 - INFO - Attempting fetch via ScraperAPI...
+2026-12-05 08:46:10,721 - WARNING - ScraperAPI failed: ScraperAPI returned status 401, trying direct request...
+2026-12-05 08:46:10,721 - WARNING - ScraperAPI failed: ScraperAPI returned status 401, trying direct request...
+2026-12-05 08:46:10,721 - INFO - Attempting fetch with automatic fallback (direct -> free proxy)...
+2026-12-05 08:46:10,721 - INFO - Attempting fetch with automatic fallback (direct -> free proxy)...
+2026-12-05 08:46:10,721 - INFO - Trying direct request first...
+2026-12-05 08:46:10,721 - INFO - Trying direct request first...
+2026-12-05 08:46:11,059 - WARNING - Direct request failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:46:11,059 - WARNING - Direct request failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:46:16,367 - INFO - Got free proxy: http://20.98.234.24:8080
+2026-12-05 08:46:16,367 - INFO - Got free proxy: http://20.98.234.24:8080
+2026-12-05 08:46:16,368 - INFO - Trying with free proxy: http://20.98.234.24:8080
+2026-12-05 08:46:16,368 - INFO - Trying with free proxy: http://20.98.234.24:8080
+2026-12-05 08:46:17,122 - WARNING - Free proxy also failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:46:17,122 - WARNING - Free proxy also failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:46:17,122 - ERROR - Manual fetch failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:46:17,122 - ERROR - Manual fetch failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:46:17,122 - ERROR - Data fetch error (attempt 4/5): Manual fetch failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:46:17,122 - ERROR - Data fetch error (attempt 4/5): Manual fetch failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:46:17,124 - INFO - Retrying in 80 seconds...
+2026-12-05 08:46:17,124 - INFO - Retrying in 80 seconds...
+2026-12-05 08:47:37,124 - INFO - Searching for author by ID: 'VtK5lwUAAAAJ' (attempt 5/5)
+2026-12-05 08:47:37,124 - INFO - Searching for author by ID: 'VtK5lwUAAAAJ' (attempt 5/5)
+2026-12-05 08:47:37,124 - INFO - ScraperAPI key detected, using manual fetch path first
+2026-12-05 08:47:37,124 - INFO - ScraperAPI key detected, using manual fetch path first
+2026-12-05 08:47:37,124 - INFO - Manually fetching data from: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:47:37,124 - INFO - Manually fetching data from: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:47:37,124 - INFO - Attempting fetch via ScraperAPI...
+2026-12-05 08:47:37,124 - INFO - Attempting fetch via ScraperAPI...
+2026-12-05 08:47:37,260 - WARNING - ScraperAPI failed: ScraperAPI returned status 401, trying direct request...
+2026-12-05 08:47:37,260 - WARNING - ScraperAPI failed: ScraperAPI returned status 401, trying direct request...
+2026-12-05 08:47:37,260 - INFO - Attempting fetch with automatic fallback (direct -> free proxy)...
+2026-12-05 08:47:37,260 - INFO - Attempting fetch with automatic fallback (direct -> free proxy)...
+2026-12-05 08:47:37,260 - INFO - Trying direct request first...
+2026-12-05 08:47:37,260 - INFO - Trying direct request first...
+2026-12-05 08:47:37,730 - WARNING - Direct request failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:47:37,730 - WARNING - Direct request failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:47:41,355 - INFO - Got free proxy: http://139.162.78.109:8080
+2026-12-05 08:47:41,355 - INFO - Got free proxy: http://139.162.78.109:8080
+2026-12-05 08:47:41,355 - INFO - Trying with free proxy: http://139.162.78.109:8080
+2026-12-05 08:47:41,355 - INFO - Trying with free proxy: http://139.162.78.109:8080
+2026-12-05 08:47:41,796 - WARNING - Free proxy also failed: HTTPSConnectionPool(host='scholar.google.com', port=443): Max retries exceeded with url: /citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1018)')))
+2026-12-05 08:47:41,796 - WARNING - Free proxy also failed: HTTPSConnectionPool(host='scholar.google.com', port=443): Max retries exceeded with url: /citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1018)')))
+2026-12-05 08:47:41,796 - ERROR - Manual fetch failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:47:41,796 - ERROR - Manual fetch failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:47:41,796 - ERROR - Data fetch error (attempt 5/5): Manual fetch failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:47:41,796 - ERROR - Data fetch error (attempt 5/5): Manual fetch failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:47:41,796 - ERROR - All retry attempts failed. Last error: Manual fetch failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:47:41,796 - ERROR - All retry attempts failed. Last error: Manual fetch failed: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?hl=en&user=VtK5lwUAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+2026-12-05 08:47:41,796 - WARNING - Aborting history update because fetching stats failed.
+2026-12-05 08:47:41,796 - WARNING - Aborting history update because fetching stats failed.
