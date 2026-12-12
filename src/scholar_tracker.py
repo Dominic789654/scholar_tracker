@@ -3,11 +3,12 @@
 import json
 import logging
 import os
-import random
+import re
 import time
 from datetime import datetime
 from logging.handlers import RotatingFileHandler
 from typing import Any, Dict, Optional, Tuple
+from urllib.parse import parse_qs, urlparse
 
 import requests
 from bs4 import BeautifulSoup
@@ -28,7 +29,6 @@ from .exceptions import (
     RateLimitError,
     ScraperAPIError,
 )
-from .utils import USER_AGENTS
 
 logger = logging.getLogger("scholar_tracker")
 logger.setLevel(logging.INFO)
@@ -37,7 +37,7 @@ if not logger.handlers:
     os.makedirs("data", exist_ok=True)
 
     file_handler = RotatingFileHandler(
-        "data/tracker.log",
+        "data/refresh.log",
         mode="a",
         maxBytes=1024 * 1024,
         backupCount=3,
@@ -50,7 +50,7 @@ if not logger.handlers:
     console_handler.setFormatter(logging.Formatter("%(asctime)s - %(levelname)s - %(message)s"))
     logger.addHandler(console_handler)
 
-logging.basicConfig(level=logging.INFO, handlers=logger.handlers)
+logger.propagate = False
 
 
 class ScholarTracker:
@@ -157,17 +157,16 @@ class ScholarTracker:
     ) -> requests.Response:
         """Make HTTP request - try direct first, then free proxy if fails."""
         headers = {
-            "User-Agent": random.choice(USER_AGENTS),
+            "User-Agent": "ScholarTracker/1.0",
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
             "Accept-Language": "en-US,en;q=0.5",
-            "Accept-Encoding": "gzip, deflate, br",
             "Connection": "keep-alive",
             "Upgrade-Insecure-Requests": "1",
         }
 
         if use_scraper_api and self.scraper_api_key:
             return requests.get(
-                "http://api.scraperapi.com",
+                "https://api.scraperapi.com",
                 params={
                     "api_key": self.scraper_api_key,
                     "url": url,
@@ -207,10 +206,7 @@ class ScholarTracker:
     def _manual_fetch_author_data(self, author_id: str) -> Optional[Dict[str, Any]]:
         """Manually fetch author data from Google Scholar when scholarly fails."""
         try:
-            url = (
-                "https://scholar.google.com/citations?hl=en"
-                f"&user={author_id}&pagesize=100&view_op=list_works&sortby=pubdate"
-            )
+            url = f"https://scholar.google.com/citations?user={author_id}&hl=en&pagesize=100"
             logger.info("Manually fetching data from: %s", url)
             response = None
 
@@ -231,11 +227,11 @@ class ScholarTracker:
                     logger.warning("ScraperAPI failed: %s, trying direct request...", exc)
                     response = None
                 except Exception as exc:
-                    logger.warning("ScraperAPI failed: %s, trying direct request...", exc)
+                    logger.warning("ScraperAPI transport failed (%s)", type(exc).__name__)
                     response = None
 
             if response is None:
-                logger.info("Attempting fetch with automatic fallback (direct -> free proxy)...")
+                logger.info("Requesting public Scholar profile...")
                 response = self._make_request(url, use_scraper_api=False, use_free_proxy=True)
 
             if response.status_code == 403:
@@ -259,26 +255,18 @@ class ScholarTracker:
             soup = BeautifulSoup(response.text, "html.parser")
 
             name_tag = soup.find("div", id="gsc_prf_in")
-            name = name_tag.get_text(strip=True) if name_tag else "Unknown"
-
-            stats_table = soup.find("table", id="gsc_rsb_st")
-            citations = 0
-            hindex = 0
-            i10index = 0
-            if stats_table:
-                rows = stats_table.find_all("tr")
-                if len(rows) >= 2:
-                    cols = rows[1].find_all("td")
-                    if len(cols) >= 2:
-                        citations = self._parse_int(cols[1].get_text(strip=True))
-                if len(rows) >= 3:
-                    cols = rows[2].find_all("td")
-                    if len(cols) >= 2:
-                        hindex = self._parse_int(cols[1].get_text(strip=True))
-                if len(rows) >= 4:
-                    cols = rows[3].find_all("td")
-                    if len(cols) >= 2:
-                        i10index = self._parse_int(cols[1].get_text(strip=True))
+            if not name_tag or not name_tag.get_text(strip=True):
+                raise DataFetchError("Missing Scholar profile", retryable=False)
+            name = name_tag.get_text(strip=True)
+            rows = soup.select("#gsc_rsb_st tr")
+            metrics = [self._parse_int(cells[1].get_text(strip=True), -1)
+                       for row in rows[1:4] if len(cells := row.find_all("td")) >= 2]
+            if len(metrics) != 3 or min(metrics) < 0:
+                raise DataFetchError("Missing or invalid Scholar metrics", retryable=False)
+            citations, hindex, i10index = metrics
+            more = soup.select_one("#gsc_bpf_more")
+            if more and not more.has_attr("disabled"):
+                raise DataFetchError("Incomplete Scholar profile (more pages)", retryable=False)
 
             publications = []
             for row in soup.find_all("tr", class_="gsc_a_tr"):
@@ -290,10 +278,16 @@ class ScholarTracker:
                 if cited_tag is None:
                     cited_tag = row.find("a", class_="gsc_a_ac gs_ibl")
 
-                if not title_tag:
-                    continue
-
+                if not title_tag or not title_tag.get_text(strip=True) or not cited_tag:
+                    raise DataFetchError("Malformed Scholar paper row", retryable=False)
+                if title_tag.has_attr("href"):
+                    owner = parse_qs(urlparse(title_tag["href"]).query).get("user")
+                    if owner != [author_id]:
+                        raise DataFetchError("Scholar profile ID mismatch", retryable=False)
                 title = title_tag.get_text(strip=True)
+                count = self._parse_int(cited_tag.get_text(strip=True) or "0", -1)
+                if count < 0:
+                    raise DataFetchError("Invalid paper citation count", retryable=False)
                 year = "N/A"
                 if year_container:
                     year_text = year_container.get_text(strip=True)
@@ -302,12 +296,15 @@ class ScholarTracker:
                 publications.append(
                     {
                         "bib": {"title": title, "pub_year": year},
-                        "num_citations": self._parse_int(
-                            cited_tag.get_text(strip=True) if cited_tag else 0
-                        ),
+                        "num_citations": count,
                     }
                 )
 
+            label = soup.select_one("#gsc_a_nn")
+            if label:
+                numbers = re.findall(r"[0-9]+", label.get_text())
+                if not numbers or int(numbers[-1]) != len(publications):
+                    raise DataFetchError("Truncated Scholar profile", retryable=False)
             author_data = {
                 "name": name,
                 "citedby": citations,
@@ -323,6 +320,10 @@ class ScholarTracker:
                 len(publications),
             )
             return author_data
+        except requests.HTTPError as error:
+            code = error.response.status_code
+            raise DataFetchError(f"Scholar returned HTTP {code}", status_code=code,
+                                 retryable=code >= 500) from error
         except (AuthorNotFoundError, RateLimitError, DataFetchError):
             raise
         except Exception as exc:
@@ -349,23 +350,7 @@ class ScholarTracker:
                         attempt + 1,
                         max_retries,
                     )
-                    if self.scraper_api_key:
-                        logger.info("ScraperAPI key detected, using manual fetch path first")
-                        author = self._manual_fetch_author_data(self.author_id)
-                    else:
-                        author = scholarly.search_author_id(self.author_id)
-                        if author:
-                            try:
-                                author = scholarly.fill(
-                                    author,
-                                    sections=["basics", "indices", "publications"],
-                                )
-                            except Exception as fill_error:
-                                logger.warning(
-                                    "Could not fill author details, using manual fetch: %s",
-                                    fill_error,
-                                )
-                                author = self._manual_fetch_author_data(self.author_id)
+                    author = self._manual_fetch_author_data(self.author_id)
                 else:
                     logger.info(
                         "Searching for author by name: '%s' (attempt %s/%s)",
@@ -472,6 +457,7 @@ class ScholarTracker:
         logger.info("Calculating citation changes...")
         changes = {
             "date": current_stats["date"],
+            "since": previous_stats["date"],
             "total_citations_increase": current_stats["total_citations"]
             - previous_stats["total_citations"],
             "papers_with_changes": [],
@@ -536,6 +522,10 @@ class ScholarTracker:
             return False
 
         if previous_stats:
+            if (stats["total_citations"] < previous_stats["total_citations"] * 0.8
+                    or len(stats["papers"]) < len(previous_stats["papers"]) * 0.8):
+                logger.error("Refusing a potentially incomplete profile")
+                return False
             if stats["total_citations"] < previous_stats["total_citations"] - 5:
                 logger.warning(
                     "Unusual citation drop: %s -> %s",
@@ -577,7 +567,10 @@ class ScholarTracker:
         elif not existing_today and history:
             previous_stats = history[-1]
 
-        if not self._validate_stats(stats, previous_stats):
+        if history and stats["date"] < history[-1]["date"]:
+            logger.error("Refusing out-of-order Scholar snapshot")
+            return False
+        if not self._validate_stats(stats, history[-1] if history else None):
             logger.error("Stats validation failed, aborting update")
             return False
 

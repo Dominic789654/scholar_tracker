@@ -1,4 +1,6 @@
 import os
+from pathlib import Path
+from datetime import date
 import json
 from src.scholar_tracker import ScholarTracker
 from src.markdown_writer import MarkdownWriter
@@ -51,11 +53,11 @@ def print_summary():
             if latest_changes["date"] == latest["date"]:
                 increase = latest_changes['total_citations_increase']
                 if increase > 0:
-                    print(f"\n{Colors.BOLD}{Colors.GREEN}Today's Changes: +{increase} citations{Colors.END}")
+                    print(f"\n{Colors.BOLD}{Colors.GREEN}Changes since previous sample: +{increase} citations{Colors.END}")
                     for paper in latest_changes["papers_with_changes"]:
                         print(f"  {Colors.YELLOW}+{paper['increase']}{Colors.END} {paper['title']}")
                 else:
-                    print(f"\n{Colors.BOLD}{Colors.CYAN}Today's Changes: No new citations{Colors.END}")
+                    print(f"\n{Colors.BOLD}{Colors.CYAN}Changes since previous sample: No new citations{Colors.END}")
             else:
                 print(f"\n{Colors.BOLD}{Colors.CYAN}No data for today yet{Colors.END}")
 
@@ -80,7 +82,7 @@ def print_readme():
             if '+' in line and any('+-' in col for col in cols):
                 # Highlight positive changes
                 print(f"{Colors.GREEN}{line}{Colors.END}")
-            elif 'Recent Citation Growth' in line or "Today's Changes" in line:
+            elif 'Recent Citation Growth' in line or "Changes since previous sample" in line:
                 print(f"{Colors.YELLOW}{line}{Colors.END}")
             else:
                 print(line)
@@ -90,12 +92,12 @@ def print_readme():
             print(line)
     print()
 
-def main():
+def main() -> int:
     # Check if config is properly set
     if not CONFIG.is_valid():
         print("Error: Please set your Google Scholar ID in config.json")
         print("Find your ID at: https://scholar.google.com/citations?user=YOUR_ID")
-        return
+        return 1
 
     # Initialize tracker with configuration
     tracker = ScholarTracker(
@@ -108,53 +110,51 @@ def main():
     )
 
     # Update citation history
-    if tracker.update_history():
-        print("Successfully updated citation history")
-
-        # Generate charts
-        chart_gen = ChartGenerator(
-            data_file="data/citation_history.json",
-            output_dir="data"
-        )
-        chart_gen.generate_charts()
-        print("Successfully generated charts")
-
-        # Generate interactive dashboard
-        dashboard_gen = DashboardGenerator(
-            history_file="data/citation_history.json",
-            output_file="data/dashboard.html",
-        )
-        dashboard_gen.generate_dashboard()
-        print("Successfully generated dashboard")
-
-        # Initialize markdown writer
-        writer = MarkdownWriter(
-            data_file="data/citation_history.json",
-            output_file="data/citations.md"
-        )
-
-        # Generate reports
-        success = all([
-            writer.generate_markdown(),
-            writer.generate_data_readme()
-        ])
-
-        if success:
-            print("Successfully generated all reports")
-        else:
-            print("Failed to generate some reports")
-
-        # Print colored summary
-        print_summary()
-
-        # Print README with highlighting
-        print(f"{Colors.BOLD}Full Report:{Colors.END}")
-        print_readme()
-
-    else:
+    if not tracker.update_history():
         print("Failed to update citation history")
-        # print the error
-        # print(tracker.error)
+        return 1
+
+    latest = json.loads(Path(tracker.data_file).read_text())[-1]
+    if latest["date"] != date.today().isoformat():
+        print("No fresh citation snapshot")
+        return 1
+
+    print("Successfully updated citation history")
+    # Generate charts
+    chart_gen = ChartGenerator(
+        data_file="data/citation_history.json",
+        output_dir="data"
+    )
+    chart_gen.generate_charts()
+    print("Successfully generated charts")
+    # Generate interactive dashboard
+    dashboard_gen = DashboardGenerator(
+        history_file="data/citation_history.json",
+        output_file="data/dashboard.html",
+    )
+    if not dashboard_gen.generate_dashboard():
+        return 1
+    print("Successfully generated dashboard")
+    # Initialize markdown writer
+    writer = MarkdownWriter(
+        data_file="data/citation_history.json",
+        output_file="data/citations.md"
+    )
+    # Generate reports
+    success = all([
+        writer.generate_markdown(),
+        writer.generate_data_readme()
+    ])
+    if success:
+        print("Successfully generated all reports")
+    else:
+        print("Failed to generate some reports")
+        return 1
+
+    snapshot = {"author_id": CONFIG.author_id, **latest}
+    Path("data/latest.json").write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n")
+    print_summary()
+    return 0
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

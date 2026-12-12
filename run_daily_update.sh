@@ -1,63 +1,34 @@
 #!/bin/bash
-
-# A script to automate the process of updating citation data and committing the changes.
-#
-# This script should be run from the root of the repository.
-# To run it daily, you can set up a cron job.
-# Example cron job to run daily at midnight and log output:
-# 0 0 * * * /path/to/scholar_tracker/run_daily_update.sh >> /path/to/scholar_tracker/update.log 2>&1
-
-echo "========================================"
-echo "Starting citation update: $(date)"
-echo "========================================"
-
-# Navigate to the script's directory to ensure git and python commands work correctly.
+# Run from a clean checkout on main, with the project environment activated.
+set -euo pipefail
 cd "$(dirname "$0")"
-
-# Optional: If you use a Python virtual environment, activate it first.
-# For example:
-# source venv/bin/activate
-
-# --- IMPORTANT ---
-# If you run this on a server, you will likely face the same "403 Forbidden"
-# error from Google Scholar that you saw in GitHub Actions.
-# To solve this, you need to use a proxy. The line below shows how you would
-# set the API key for a service like ScraperAPI.
-#
-# export SCRAPER_API_KEY="YOUR_SCRAPER_API_KEY_HERE"
-#
-# For the key to be used, the proxy logic needs to be present in `run.py`.
-# If you need help re-adding this logic, just ask!
-# -----------------
-
-# Run the Python script to update the data.
-echo "--> Running tracker to fetch latest data..."
-python3 run.py
-echo "--> Tracker finished."
-
-
-# Configure git user. This is important for running scripts via cron.
-git config user.name "Scholar Tracker Bot"
-git config user.email "bot@example.com"
-
-# Check for changes in the 'data' directory.
-echo "--> Checking for changes..."
-if git diff --quiet data/; then
-    echo "No changes detected in the data directory. Nothing to commit."
-else
-    echo "Changes detected. Committing and pushing to remote repository..."
-    # Add all changes in the data directory
-    git add data/
-
-    # Commit the changes with a timestamp
-    git commit -m "Automated citation update: $(date)"
-
-    # Push the changes
-    git push
-
-    echo "--> Successfully pushed changes to remote."
+export TZ=Asia/Shanghai
+if [[ "$(git branch --show-current)" != main ]] || ! git diff --cached --quiet; then
+    echo 'Expected main and a clean staging area' >&2
+    exit 1
 fi
+if [[ "${1:-}" != --publish-only ]]; then
+    python3 run.py
+fi
+python3 - <<'PY'
+from datetime import date
+from pathlib import Path
+import json
 
-echo "========================================"
-echo "Update process finished: $(date)"
-echo "========================================" 
+latest = json.loads(Path('data/latest.json').read_text())
+profile = json.loads(Path('config.json').read_text())['author_id']
+record = json.loads(Path('data/citation_history.json').read_text())[-1]
+report = Path('data/citations.md').read_text()
+if (record['date'] != date.today().isoformat() or not record['papers']
+        or latest != {'author_id': profile, **record}
+        or f"Last updated: {record['date']}\n" not in report
+        or f"Total Citations: {record['total_citations']}\n" not in report):
+    raise SystemExit('Missing, stale or inconsistent Scholar report')
+PY
+git add -- data/latest.json
+git add -u -- data/citation_history.json data/citations.md data/README.md \
+    data/dashboard.html data/{citation,paper}_trends.{png,html}
+if ! git diff --cached --quiet; then
+    git commit -m "Update citation statistics [$(date +%F)]"
+    git push origin HEAD:main
+fi

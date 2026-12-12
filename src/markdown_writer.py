@@ -63,7 +63,7 @@ class MarkdownWriter:
             if latest_changes:
                 content.extend(
                     [
-                        "\n## Today's Citation Changes",
+                        f"\n## Citation changes since {latest_changes.get('since', 'previous observation')}",
                         (
                             f"\nTotal increase: "
                             f"{latest_changes['total_citations_increase']:+d} citations"
@@ -173,7 +173,7 @@ class MarkdownWriter:
             if latest_changes:
                 content.extend(
                     [
-                        "\n### Today's Changes",
+                        f"\n### Changes since {latest_changes.get('since', 'previous observation')}",
                         (
                             f"- Total Citations Increase: "
                             f"{latest_changes['total_citations_increase']:+d}"

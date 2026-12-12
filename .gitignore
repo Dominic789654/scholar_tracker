@@ -15,3 +15,6 @@ data/*.png
 env/
 venv/
 ENV/
+!data/latest.json
+data/tracker.log*
+data/refresh.log*

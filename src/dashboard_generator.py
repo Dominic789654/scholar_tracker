@@ -159,12 +159,13 @@ class DashboardGenerator:
         recent_changes = list(reversed(changes[-10:]))
         active_papers_30d: Dict[str, int] = defaultdict(int)
         cutoff_30d = latest_dt - timedelta(days=30)
+        baselines = {curr['date']: prev['date'] for prev, curr in zip(history, history[1:])}
         for entry in changes:
             try:
                 entry_date = self._parse_date(entry["date"])
             except (KeyError, ValueError):
                 continue
-            if entry_date < cutoff_30d:
+            if entry_date <= cutoff_30d or baselines.get(entry["date"], "") < cutoff_30d.date().isoformat():
                 continue
             for paper in entry.get("papers_with_changes", []):
                 active_papers_30d[paper.get("title", "Untitled")] += paper.get("increase", 0)
@@ -177,11 +178,8 @@ class DashboardGenerator:
             if increase > 0
         ]
 
-        last_30_growth = sum(
-            item["increase"]
-            for item in growth_series
-            if self._parse_date(item["date"]) >= cutoff_30d
-        )
+        baseline = next((row for row in history if row["date"] == cutoff_30d.date().isoformat()), None)
+        last_30_growth = latest["total_citations"] - baseline["total_citations"] if baseline else None
         latest_growth = (
             latest.get("total_citations", 0) - previous.get("total_citations", 0)
             if previous
@@ -229,13 +227,12 @@ class DashboardGenerator:
 
     def _render_html(self, payload: Dict[str, Any]) -> str:
         summary = payload["summary"]
-        data_json = json.dumps(payload, ensure_ascii=True)
+        data_json = json.dumps(payload, ensure_ascii=True).replace("<", "\\u003c")
         latest_date = escape(summary["latest_date"])
         total_citations = f"{summary['total_citations']:,}"
         h_index = summary["h_index"]
         i10_index = summary["i10_index"]
         total_papers = summary["total_papers"]
-        last_30_growth = f"{summary['last_30_growth']:+,}"
 
         return f"""<!doctype html>
 <html lang="en">
@@ -965,7 +962,7 @@ class DashboardGenerator:
         </article>
         <div class="two-col">
           <article class="panel" style="--delay: 300ms">
-            <h2>Daily Growth</h2>
+            <h2>Growth Between Observations</h2>
             <div id="dailyGrowth" class="plot compact" style="--delay: 380ms"></div>
           </article>
           <article class="panel" style="--delay: 380ms">
@@ -1048,7 +1045,8 @@ class DashboardGenerator:
           label: "Total citations",
           value: formatNumber(summary.total_citations),
           raw: summary.total_citations,
-          detail: `${{signedNumber(summary.last_30_growth)}} in the last 30 days`,
+          detail: summary.last_30_growth == null ? "30-day comparison unavailable"
+            : `${{signedNumber(summary.last_30_growth)}} in the last 30 days`,
           primary: true,
         }},
         {{ label: "H-index", value: summary.h_index, raw: summary.h_index, detail: "Current Scholar index" }},
@@ -1196,7 +1194,7 @@ class DashboardGenerator:
           color: series.map((item) => item.increase > 0 ? "#c96442" : "rgba(83,61,42,0.18)"),
           line: {{ color: "rgba(255,250,241,0.72)", width: 1 }}
         }},
-        name: "Daily increase"
+        name: "Change since previous observation"
       }}], {{
         ...layoutBase,
         margin: {{ l: 42, r: 16, t: 8, b: 42 }},
@@ -1303,7 +1301,7 @@ class DashboardGenerator:
         return view(day)`
           <div class="change-day" style=${{`--delay: ${{index * 45}}ms`}}>
             <div class="change-head">
-              <span>${{day.date}}</span>
+              <span>${{day.since ? day.since + " → " : ""}}${{day.date}}</span>
               <span>${{increase >= 0 ? "+" : ""}}${{increase}}</span>
             </div>
             ${{papers.length
