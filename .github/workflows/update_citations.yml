@@ -2,8 +2,13 @@ name: Update Citations
 
 on:
   schedule:
-    - cron: '0 1 * * *'
+    - cron: '17 6 * * *'
   workflow_dispatch:
+    inputs:
+      snapshot:
+        description: Optional public Scholar snapshot from submit_profile.py
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -30,7 +35,13 @@ jobs:
       - name: Run tracker tests
         run: python -m pytest tests/ -q
       - name: Refresh and verify Scholar reports
-        run: python run.py
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]] && [[ -f data/latest.json ]] && \
+              [[ "$(jq -r .date data/latest.json)" == "$(date +%F)" ]]; then
+            echo 'Today’s Scholar data has already been collected. Verifying the published reports.'
+          else
+            python run.py
+          fi
       - name: Publish verified reports
         if: github.ref == 'refs/heads/main'
         run: |

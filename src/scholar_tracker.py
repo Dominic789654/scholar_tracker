@@ -12,7 +12,10 @@ from urllib.parse import parse_qs, urlparse
 
 import requests
 from bs4 import BeautifulSoup
-from scholarly import scholarly
+try:
+    from scholarly import scholarly
+except ImportError:  # Only author-name searches need the optional browser client.
+    scholarly = None
 
 try:
     from fp.fp import FreeProxy
@@ -20,7 +23,7 @@ try:
     FREE_PROXY_AVAILABLE = True
 except ImportError:
     FREE_PROXY_AVAILABLE = False
-    logging.warning("free-proxy not installed, falling back to direct requests")
+
 
 from .exceptions import (
     AuthorNotFoundError,
@@ -358,6 +361,8 @@ class ScholarTracker:
                         attempt + 1,
                         max_retries,
                     )
+                    if scholarly is None:
+                        raise DataFetchError("Install scholarly to search by name", retryable=False)
                     search_query = scholarly.search_author(self.author_query)
                     author = next(search_query)
                     try:
@@ -550,6 +555,10 @@ class ScholarTracker:
             max_retries=self.max_retries,
             retry_delay=self.retry_delay,
         )
+        return self.save_observation(stats)
+
+    def save_observation(self, stats: Optional[Dict[str, Any]]) -> bool:
+        """Store a single observation after checking it against prior data."""
         if not stats:
             logger.warning("Aborting history update because fetching stats failed.")
             return False

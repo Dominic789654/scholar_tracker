@@ -98,7 +98,7 @@ scholar_tracker/
 │   ├── dashboard.html        # Interactive citation dashboard
 │   ├── citation_trends.png   # Trend chart for citations
 │   ├── paper_trends.png      # Trend chart for top papers
-│   └── tracker.log           # Log file for debugging
+│   └── refresh.log           # Log file for debugging
 ├── src/
 │   ├── scholar_tracker.py    # Core tracking functionality
 │   ├── markdown_writer.py    # Markdown report generator
@@ -151,7 +151,7 @@ Modify the `cron` schedule in `.github/workflows/update_citations.yml` to change
 
 ### Common Issues
 
-1.  **Rate Limiting**: Google Scholar may temporarily block requests if updated too frequently. The default daily schedule is usually safe. If you encounter errors, check `data/tracker.log` for details.
+1.  **Rate Limiting**: Google Scholar may temporarily block requests if updated too frequently. The default daily schedule is usually safe. If you encounter errors, check `data/refresh.log` for details.
 2.  **GitHub Actions Failures**:
     - **Permissions:** Ensure "Read and write permissions" are enabled for Actions in your repository settings. This allows the workflow to commit the updated data files.
     - **Workflow Not Running:** Check that the `.github/workflows/update_citations.yml` file exists on your main branch. Scheduled actions only run on the default branch.

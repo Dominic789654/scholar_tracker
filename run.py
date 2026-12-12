@@ -7,6 +7,7 @@ from src.markdown_writer import MarkdownWriter
 from src.chart_generator import ChartGenerator
 from src.dashboard_generator import DashboardGenerator
 from src.utils import Config, Colors
+from src.snapshot import verified_record
 
 # Load configuration
 CONFIG = Config.from_file()
@@ -110,7 +111,16 @@ def main() -> int:
     )
 
     # Update citation history
-    if not tracker.update_history():
+    snapshot = None
+    if os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch":
+        event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+        snapshot = event.get("inputs", {}).get("snapshot")
+    if snapshot:
+        record = verified_record(json.loads(snapshot), CONFIG.author_id)
+        updated = tracker.save_observation(record)
+    else:
+        updated = tracker.update_history()
+    if not updated:
         print("Failed to update citation history")
         return 1
 
@@ -152,6 +162,8 @@ def main() -> int:
         return 1
 
     snapshot = {"author_id": CONFIG.author_id, **latest}
+    if CONFIG.author_id:
+        verified_record(snapshot, CONFIG.author_id)
     Path("data/latest.json").write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n")
     print_summary()
     return 0

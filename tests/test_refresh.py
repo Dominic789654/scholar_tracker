@@ -12,6 +12,7 @@ from src.scholar_tracker import ScholarTracker
 
 def test_failed_fetch_does_not_publish(monkeypatch, tmp_path):
     monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
     monkeypatch.setattr(ScholarTracker, 'update_history', lambda _: False)
     assert run.main() != 0
     assert not (tmp_path / 'data/latest.json').exists()
@@ -53,3 +54,16 @@ def test_multiday_gap_is_not_monthly_growth(tmp_path):
     payload = DashboardGenerator(str(history), str(tmp_path / 'report.html'))._build_payload()
     assert payload['summary']['last_30_growth'] is None
     assert payload['summary']['latest_growth'] == 168
+
+
+def test_check_submitted_counts_and_date():
+    from datetime import date
+    from src.snapshot import verified_record
+
+    data = {'date': date.today().isoformat(), 'author_id': 'me', 'total_citations': 13,
+            'h_index': 1, 'i10_index': 1, 'papers': [{'title': 'A', 'year': '2025', 'citations': 13}]}
+    assert verified_record(data, 'me')['total_citations'] == 13
+    for change in [{'author_id': 'wrong'}, {'date': '2000-01-01'}, {'total_citations': 1},
+                   {'h_index': 2}, {'i10_index': 0}, {'papers': []}]:
+        with pytest.raises(ValueError):
+            verified_record({**data, **change}, 'me')
