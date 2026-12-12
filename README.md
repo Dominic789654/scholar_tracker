@@ -1,18 +1,18 @@
 # Scholar Citation Tracker
 
-[![Update Citations](https://github.com/xiangliu1223/scholar_tracker/actions/workflows/update_citations.yml/badge.svg)](https://github.com/xiangliu1223/scholar_tracker/actions/workflows/update_citations.yml)
+[![Update Citations](https://github.com/Dominic789654/scholar_tracker/actions/workflows/update_citations.yml/badge.svg)](https://github.com/Dominic789654/scholar_tracker/actions/workflows/update_citations.yml)
 
-A Python-based tool that automatically tracks and records citation statistics from Google Scholar. It generates daily reports of citation counts, h-index, and individual paper statistics in a clean markdown format.
+Collect Google Scholar statistics on demand and publish a dated report with total citations, h-index, and per-paper counts.
 
 ## Features
 
-- 🤖 Automated daily tracking of Google Scholar citations
+- 🤖 Manual Google Scholar snapshots
 - 📊 Tracks overall citation count and h-index
 - 📝 Individual paper citation statistics
 - 📈 Historical citation data tracking
 - 📑 Clean markdown report generation
 - ⚙️ Easy configuration with Google Scholar ID
-- 🔄 GitHub Actions integration for automatic updates
+- 🔄 GitHub Actions for validation and publication
 
 ## Setup
 
@@ -75,15 +75,15 @@ The script will:
 3.  Generate an updated markdown report in `data/citations.md`.
 4.  Create trend charts and a dashboard in the `data/` directory.
 
-### Automated Tracking with GitHub Actions
+### Publish a snapshot on demand
 
-This project can be automated to run daily using GitHub Actions.
+Use a local checkout with `requests`, `beautifulsoup4`, and an authenticated GitHub CLI that can run this repository’s workflow. From the repository root, run
 
-1.  **Fork this repository.**
-2.  **Enable GitHub Actions in your fork:**
-    - Go to your repository's "Settings" > "Actions" > "General".
-    - Under "Workflow permissions," select "Read and write permissions."
-3.  The tracker will automatically run daily at 01:00 UTC. You can change the schedule in `.github/workflows/update_citations.yml`.
+```bash
+TZ=Asia/Shanghai python submit_profile.py --repo Dominic789654/scholar_tracker --submit
+```
+
+Omit `--submit` to check the public profile locally without publishing. The manual workflow validates the profile, date, and citation counts against the individual papers before publishing from `main`. Check the workflow result and the date in `data/latest.json`. The homepage displays the last verified snapshot until the next manual refresh. Growth is measured between observations.
 
 ## Project Structure
 
@@ -93,6 +93,7 @@ scholar_tracker/
 │   └── workflows/
 │       └── update_citations.yml  # GitHub Actions configuration
 ├── data/
+│   ├── latest.json           # Dated snapshot for the homepage
 │   ├── citation_history.json # Historical citation data
 │   ├── citations.md          # Generated markdown report
 │   ├── dashboard.html        # Interactive citation dashboard
@@ -144,17 +145,14 @@ The generated `data/citations.md` includes:
 ### Report Format
 To change the content or layout of the markdown report, edit `src/markdown_writer.py`.
 
-### Update Frequency
-Modify the `cron` schedule in `.github/workflows/update_citations.yml` to change how often the tracker runs.
-
 ## Troubleshooting
 
 ### Common Issues
 
-1.  **Rate Limiting**: Google Scholar may temporarily block requests if updated too frequently. The default daily schedule is usually safe. If you encounter errors, check `data/refresh.log` for details.
+1.  **Rate Limiting**: Google Scholar may temporarily block requests if updated too frequently. If you encounter errors, check `data/refresh.log` for details.
 2.  **GitHub Actions Failures**:
     - **Permissions:** Ensure "Read and write permissions" are enabled for Actions in your repository settings. This allows the workflow to commit the updated data files.
-    - **Workflow Not Running:** Check that the `.github/workflows/update_citations.yml` file exists on your main branch. Scheduled actions only run on the default branch.
+    - **Workflow Not Running:** Check that the `.github/workflows/update_citations.yml` file exists on your main branch. Only a manual dispatch starts a refresh.
 
 ## Contributing
 
